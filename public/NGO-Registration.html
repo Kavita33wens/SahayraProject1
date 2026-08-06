@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bootstrap demo</title>
+
+    <script>
+
+        function showPreview(fileCtrl, prev) {
+
+            const file = fileCtrl.files[0];
+
+            if (file) {
+
+                prev.src = URL.createObjectURL(file);
+            }
+        }
+    </script>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+
+    <div class="container border mt-3">
+        <div class="row ">
+            <div class="col-md-12 bg-secondary-subtle text-black p-3">
+                <center><b>NGO Registration</b></center>
+            </div>
+        </div>
+
+        <form action="/ngo-registration" method="post" enctype="multipart/form-data" class="row mt-3">
+
+            <div class="col-md-4">
+
+                <label class="form-label">Reg.pic </label>
+                <input type="file" class="form-control" name="regpic" id="regpic" accept="image/*"
+                    onchange="showPreview(this,prev)">
+                <div class="d-flex justify-content-center mt-3">
+                    <img id="prev" width="200" height="200">
+                </div>
+            </div>
+
+
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-8">
+                        <label for="txtEmail" class="form-label">Email Id</label>
+                        <input type="email" class="form-control" id="txtEmail" name="txtEmail">
+                    </div>
+                </div>
+
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="txtNgoName" class="form-label">NGO.Name</label>
+                        <input type="text" class="form-control" id="txtNGOName" name="txtNGOName">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="txtRegOffice" class="form-label">Reg.Office</label>
+                        <input type="text" class="form-control" id="txtRegOffice" name="txtRegOffice">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="txtCity" class="form-label">City</label>
+                        <input type="text" class="form-control" id="txtCity" name="txtCity">
+                    </div>
+
+                </div>
+
+
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <label for="txtWebsite" class="form-label">Website</label>
+
+                        <input type="text" class="form-control" id="txtWebsite" name="txtWebsite">
+
+                    </div>
+                    <div class="col-md-4">
+                        <label for="txtContactNumber" class="form-label">Contact Number</label>
+                        <input type="text" class="form-control" id="txtContactNumber" name="txtContactNumber">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="txtSince" class="form-label">Since</label>
+                        <input type="text" class="form-control" id="txtSince" name="txtSince">
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <label for="txtChairPerson" class="form-label">Chair Person</label>
+
+                        <input type="text" class="form-control" id="txtChairPerson" name="txtChairPerson">
+
+                    </div>
+                    <div class="col-md-4">
+                        <label for="txtNGOWorks" class="form-label">NGO Profile/Work</label>
+                        <input type="text" class="form-control" id="txtNGOworks" name="txtNGOWorks">
+                    </div>
+                </div>
+
+
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <label for="txtRegNo" class="form-label">Registration Number</label>
+
+                        <input type="text" class="form-control" id="txtRegNo" name="txtRegNo">
+
+                    </div>
+                </div>
+
+
+
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-success">Register Now</button>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </form>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

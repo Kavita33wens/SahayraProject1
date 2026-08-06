@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bootstrap demo</title>
+    <style>
+        body {
+            background: #F8F5F2;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .profile-card {
+            background: #fff;
+            border-radius: 25px;
+            padding: 35px;
+            margin: 40px auto;
+            box-shadow: 0 15px 40px rgba(124, 92, 67, .12);
+        }
+
+        .page-heading {
+            background: #FCF8F4;
+            color: #7C5C43;
+            padding: 18px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            font-family: Georgia, serif;
+            margin-bottom: 30px;
+        }
+
+        .form-control,
+        .form-select {
+            height: 52px;
+            border-radius: 15px;
+            border: 1px solid #DCCCBD;
+            background: #FFFDFB;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #A77B5A;
+            box-shadow: 0 0 10px rgba(167, 123, 90, .2);
+        }
+
+        label {
+            color: #6E513C;
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: #7C5C43;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 30px 0 20px;
+        }
+
+        .preview-box {
+            width: 220px;
+            height: 220px;
+            margin: auto;
+            border: 2px dashed #D8C2AF;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #FCF8F4;
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+
+        .btn-theme {
+            background: #7C5C43;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 35px;
+            font-weight: 600;
+        }
+
+        .btn-theme:hover {
+            background: #A77B5A;
+            color: white;
+        }
+
+        .radio-card {
+            display: inline-block;
+            margin-right: 18px;
+              display:inline-block;
+
+        }
+
+        .radio-card input {
+            display: none;
+        }
+
+        .radio-card label {
+            width: 180px;
+            padding: 16px;
+            text-align: center;
+            border: 2px solid #A77B5A;
+            border-radius: 15px;
+            cursor: pointer;
+            background: white;
+            color: #7C5C43;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .radio-card input:checked+label {
+            background: #7C5C43;
+            
+            color: white;
+        }
+
+        .radio-card label:hover {
+            background: #F8F1EB;
+        }
+
+        .profile-heading {
+            background: #FCF8F4;
+            color: #7C5C43;
+            padding: 18px;
+            font-size: 30px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 18px;
+           
+             margin-bottom:18px;
+            font-family: Georgia, serif;
+        }
+
+        .btn-theme {
+            background: #7C5C43 !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 30px;
+            padding: 12px 45px;
+            font-weight: 600;
+        }
+
+        .btn-theme:hover {
+            background: #A77B5A !important;
+            color: white !important;
+        }
+
+         .logo-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #FCF8F4;
+            /* border:4px solid #D8C2AF; */
+             overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            box-shadow: 0 8px 20px rgba(124, 92, 67, .15);
+        }
+
+
+        .logo-circle img {
+            width: 150%;
+            height: 120%;
+            object-fit: cover;
+        } 
+textarea.form-control{
+    height:130px;
+    resize:none;
+}
+        /* .logo-circle img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+} */
+    </style>
+    <script>
+
+        function showPreview(fileCtrl, ImgId) {
+
+            const file = fileCtrl.files[0];
+
+            if (file) {
+
+                document.getElementById(ImgId).src = URL.createObjectURL(file);
+            }
+        }
+
+        function changeMode() {
+
+            if (document.getElementById("Donation").checked) {
+
+                document.getElementById("amountDiv").style.display = "none";
+                document.getElementById("donationPicDiv").style.display = "block";
+                document.getElementById("salePicDiv").style.display = "none";
+                document.getElementById("txtAmount").value = 0;
+
+                document.getElementById("txtAmount").required = false;
+
+            } else {
+
+                document.getElementById("amountDiv").style.display = "block";
+                document.getElementById("donationPicDiv").style.display = "none";
+                document.getElementById("salePicDiv").style.display = "block";
+
+                document.getElementById("txtAmount").required = true;
+
+            }
+
+        }
+
+        window.onload = function () {
+
+            document.getElementById("Donation").checked = true;
+            changeMode();
+
+        }
+    </script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+
+
+    <!-- <div class="container border mt-3"> -->
+    <div class="container mt-5 mb-5">
+
+        <div class="profile-card">
+
+            <div class="profile-heading">
+                <i class="fa-solid fa-wheelchair me-2"></i>
+                Avail Equipment
+            </div>
+
+            <div class="logo-circle">
+                <img src="picss/Logo hands.png" alt="Sahayra Logo">
+            </div>
+
+
+            <form action="/availequipment" enctype="multipart/form-data" method="post">
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label class="form-label">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            Email ID
+
+                        </label>
+                        <input type="email" class="form-control" id="txtEmail" name="txtEmail">
+                    </div>
+
+
+                </div>
+
+                <div class="row mt-3">
+
+                    <!-- Equipment -->
+                    <div class="col-md-6">
+                        <label for="txtEquipment" class="form-label"><i class="fa-solid fa-kit-medical"></i>
+                            Medical Equipment
+                        </label>
+
+                        <input type="text" class="form-control" id="txtEquipment" name="txtEquipment" list="equipList"
+                            placeholder="Select or Type Equipment">
+
+                        <datalist id="equipList">
+                            <option value="Wheelchair">
+                            <option value="Walker">
+                            <option value="Crutches">
+                            <option value="Hospital Bed">
+                            <option value="Oxygen Cylinder">
+                            <option value="Oxygen Concentrator">
+                            <option value="Nebulizer">
+                            <option value="BP Monitor">
+                            <option value="Glucometer">
+                            <option value="Stretcher">
+                            <option value="Commode Chair">
+                            <option value="Hearing Aid">
+                            <option value="Suction Machine">
+                            <option value="CPAP Machine">
+                            <option value="Patient Lift">
+                        </datalist>
+
+                    </div>
+
+                    <!-- Condition -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            <i class="fa-solid fa-circle-check me-2"></i>
+                            Condition
+                        </label>
+
+                        <select class="form-select" id="txtCondition" name="txtCondition" required>
+
+                            <option value="">Select Condition</option>
+
+                            <option value="Excellent">Excellent</option>
+
+                            <option value="Very Good">Very Good</option>
+
+                            <option value="Good">Good</option>
+
+                            <option value="Average">Average</option>
+
+                            <option value="Needs Repair">Needs Repair</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+                    <div class="section-title">
+                        <i class="fa-solid fa-hand-holding-heart me-2"></i>
+                        Availability Type
+                    </div>
+
+                    <div class="mb-3">
+
+                        <div class="radio-card">
+
+                            <input type="radio" id="Donation" name="availmethod" value="Donation" checked
+                                onclick="changeMode()">
+
+                            <label for="Donation">
+                                <i class="fa-solid fa-hand-holding-heart me-2"></i>
+                                Donation
+                            </label>
+
+                        </div>
+
+                        <div class="radio-card">
+
+                            <input type="radio" id="ForSale" name="availmethod" value="For Sale" onclick="changeMode()">
+
+                            <label for="ForSale">
+                                <i class="fa-solid fa-tags me-2"></i>
+                                For Sale
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4" id="amountDiv">
+
+                            <label class="form-label">
+
+                                Amount
+
+                            </label>
+
+                            <input type="number" class="form-control" id="txtAmount" name="txtAmount" value="0">
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="row mt-3">
+                    <!-- First Image -->
+                    <div class="col-md-6" id="donationPicDiv">
+                        <div class="section-title">
+                            <i class="fa-solid fa-camera me-2"></i>
+                            Upload Equipment Images
+                        </div>
+                        <input type="file" class="form-control" name="donpic" id="donPic" accept="image/*"
+                            onchange="showPreview(this,'prev1')">
+                        <div class="preview-box mt-3">
+                            <img id="prev1">
+                        </div>
+                    </div>
+
+                    <!-- Second Image -->
+                    <div class="col-md-6" id="salePicDiv">
+                        <div class="section-title">
+                            <i class="fa-solid fa-camera me-2"></i>
+                            Upload Equipment Images
+                        </div>
+                        <input type="file" class="form-control" name="salpic" id="salePic" accept="image/*"
+                            onchange="showPreview(this,'prev2')">
+
+                        <div class="preview-box mt-3">
+                            <img id="prev2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fa-solid fa-note-sticky me-2"></i>
+                            Other Information
+                        </label>
+                        <textarea class="form-control" id="txtarea" name="txtarea" cols="100" rows="4"></textarea>
+                    </div>
+                    <div class="row mt-3">
+                        <center><button type="submit" class="btn btn-theme">
+                                <i class="fa-solid fa-paper-plane me-2"></i>
+                                Avail Equipment
+                            </button>
+                        </center>
+
+                    </div>
+
+
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

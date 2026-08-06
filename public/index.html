@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            document
+        </title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        
+        <style>
+            
+
+body{
+
+background:#F8F5F2;
+
+font-family:Poppins,sans-serif;
+
+   
+
+
+}
+
+
+/* .navbar{
+    background:#FCF8F4 !important;
+    padding:18px 40px;
+    box-shadow:0 4px 18px rgba(0,0,0,.06);
+} */
+ html{
+scroll-behavior:smooth;
+}
+ .navbar{
+     position:sticky;
+    top:0;
+    z-index:999;
+    background:#FCF8F4;
+    box-shadow:0 4px 18px rgba(0,0,0,.06);
+   
+}
+
+.navbar-brand{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo-img{
+    width:62px;
+    height:62px;
+    object-fit:contain;
+}
+
+.brand-main{
+    font-size:32px;
+    font-family:Georgia,serif;
+    color:#996E4F;
+    line-height:1;
+}
+
+.brand-sub{
+    font-size:11px;
+    letter-spacing:3px;
+    margin-top:5px;
+}
+.btn-signup,
+.btn-login{
+    padding:9px 24px;
+    border-radius:30px;
+    font-weight:600;
+    transition:.3s;
+}
+.btn-signup,
+.btn-login{
+    background:#7C5C43;
+    color:#F8F5F2;
+    border:2px solid #7C5C43;
+    border-radius:30px;
+    padding:9px 24px;
+    font-weight:600;
+    transition:all .3s ease;
+}
+
+/* Hover - Invert Colors */
+.btn-signup:hover,
+.btn-login:hover{
+    background:#F8F5F2;
+    color:#7C5C43;
+    border:2px solid #7C5C43;
+    transform:translateY(-2px);
+    box-shadow:0 6px 15px rgba(124,92,67,.18);
+}
+.btn-login,
+.btn-signup{
+    box-shadow:0 5px 14px rgba(124,92,67,.15);
+}
+.modal-body{
+
+    padding:28px;
+}
+
+.form-control,
+.form-select{
+
+    height:50px;
+    border-radius:14px;
+    border:1px solid #DCCCBD;
+    background:#FFFDFB;
+    transition:.3s;
+}
+
+.form-control:hover,
+.form-select:hover{
+
+    border-color:#B68D6C;
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#9A6F50;
+    box-shadow:0 0 10px rgba(154,111,80,.18);
+}
+/* .modal-footer{
+    border-top:1px solid #EFE4D8;
+} */
+ .modal-header{
+    background:#FCF8F4;
+    border-bottom:1px solid #EADFD3;
+    padding:18px 24px;
+}
+
+
+.modal-title{
+    color:#7C5C43;
+    font-size:22px;
+    font-weight:700;
+    font-family:Georgia,serif;
+}
+/* .logo-circle{
+    width:90px;
+    height:90px;
+    background:#FFF;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 22px rgba(124,92,67,.15);
+    border:2px solid #EFE2D8;
+    /* object-fit: contain; */
+/* } */ 
+ /* .modal-logo-box{
+    width: 125px;
+    height:125px;
+    border:3px solid #A77B5A;
+    border-radius:50%;
+    background:#FCF8F4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 20px;
+    box-shadow:0 8px 25px rgba(167,123,90,.18);
+} */
+.modal-logo-box{
+    width:90px;
+    height:90px;
+    border:3px solid #A77B5A;
+    border-radius:50%;
+    background:#FCF8F4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 15px;
+}
+
+.modal-logo{
+    width:74px;
+    height:74px;
+    border-radius: 50%;
+    object-fit:contain;
+}
+
+/* .modal-logo{
+    width:72px;
+    height:72px;
+    object-fit:contain;
+}  */
+ 
+.btn-close{
+    filter:opacity(.7);
+}
+label{
+    font-weight:600;
+    color:#644c3a;
+    margin-bottom:6px;
+}
+.modal-content{
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 18px 45px rgba(124,92,67,.18);
+}
+.modal-footer{
+
+    background:#FCF8F4;
+    border-top:1px solid #EFE2D8;
+    padding:18px 25px;
+}
+.modal-footer .btn{
+
+    width:100%;
+    height:48px;
+    font-size:16px;
+}
+.modal.fade .modal-dialog{
+    transition:all .35s ease;
+    transform:translateY(-30px) scale(.96);
+}
+
+.modal.show .modal-dialog{
+    transform:translateY(0) scale(1);
+}
+/* .carousel-img{
+
+    height:600px;
+    object-fit:cover;
+    filter:brightness(.55);
+
+} */
+ 
+ .carousel-item{
+    height:460px;
+    
+}
+
+/* .carousel-item img{
+    width:100%;
+    height: 460px;
+    object-fit:cover;   /* Image full fill hogi, stretch nahi hogi */
+/* } */ 
+.carousel-item img{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    display:block;
+    
+}
+
+.section-title{
+    color:#7C5C43;
+    font-family:Georgia, serif;
+    font-size:40px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.section-subtitle{
+    color:#8C786A;
+    font-size:17px;
+    margin-bottom:40px;
+}
+.service-card{
+    border:none;
+    border-radius:20px;
+    background:#fff;
+    transition:.35s;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 35px rgba(124,92,67,.18);
+}
+
+.service-icon{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    background:#FCF8F4;
+    border:3px solid #C8A88D;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:18px;
+}
+
+.service-icon i{
+    font-size:34px;
+    color:#7C5C43;
+}
+
+.service-card h4{
+    color:#7C5C43;
+    font-family:Georgia,serif;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.service-card p{
+    color:#6B625A;
+    font-size:15px;
+    line-height:1.7;
+}
+.know-section{
+    background:#FCF8F4;
+    padding:70px 0;
+}
+
+.know-heading{
+    color:#7C5C43;
+    font-family:Georgia,serif;
+    font-weight:bold;
+}
+.know-card{
+    background:white;
+    border-radius:22px;
+    padding:30px 25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(124,92,67,.15);
+    transition:.35s;
+
+    max-width:500px;      /* Card width */
+    margin:auto;          /* Center card */
+}
+
+.know-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 30px rgba(124,92,67,.20);
+}
+.know-img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #A77B5A;
+    margin-bottom:18px;
+}
+.know-card h3{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.know-card h4{
+    font-size:20px;
+    margin-bottom:4px;
+}
+
+.know-card h6{
+    font-size:15px;
+    color:#A77B5A;
+    margin-bottom:12px;
+}
+
+.know-card p{
+    font-size:15px;
+    line-height:1.6;
+    margin-bottom:0;
+}
+.reach-section{
+    background:#FCF8F4;
+    padding:70px 0;
+}
+
+.reach-heading{
+    color:#7C5C43;
+    font-family:Georgia,serif;
+    font-size:38px;
+    font-weight:bold;
+}
+
+.reach-card{
+    background:#fff;
+    border:none;
+    border-radius:22px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(124,92,67,.15);
+    transition:.35s;
+    height:100%;
+}
+
+.reach-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 35px rgba(124,92,67,.22);
+}
+
+.reach-card h4{
+    color:#7C5C43;
+    font-family:Georgia,serif;
+    margin-bottom:18px;
+}
+
+.reach-card p{
+    color:#555;
+    font-size:16px;
+    margin-bottom:18px;
+}
+
+.reach-card i{
+    color:#A77B5A;
+    width:24px;
+}
+.footer{
+    background:#7C5C43;
+    color:#FCF8F4;
+    padding:12px 0 8px;
+    
+
+    margin-top:50px;
+    text-align:center;
+}
+
+.footer-brand{
+    font-family:Georgia,serif;
+    font-size:28px;
+    margin-bottom:3px;
+    color:#FCF8F4;
+}
+
+.footer-tagline{
+    font-size:11px;
+    letter-spacing:4px;
+    margin-bottom:12px;
+    color:#F8F5F2;
+}
+
+.footer hr{
+    width:180px;
+    margin:12px auto;
+    border:0;
+    border-top:1px solid rgba(255,255,255,.25);
+}
+
+.social-icons{
+    margin:15px 0;
+}
+
+.social-icons a{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:42px;
+    height:42px;
+    margin:0 6px;
+    border-radius:50%;
+    background:#FCF8F4;
+    color:#7C5C43;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s ease;
+}
+
+.social-icons a:hover{
+    background:#A77B5A;
+    color:#fff;
+    transform:translateY(-4px);
+}
+
+.copyright{
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:0;
+    color:#FCF8F4;
+}
+
+.copyright strong{
+    color:#fff;
+}
+
+            
+        </style>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+       
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg p-0">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">
+
+            <img src="picss/Logo hands.png" class="logo-img">
+
+            <div class="brand-text">
+                <div class="brand-main">Sahayra</div>
+                <div class="brand-sub">
+                    CARE • SHARE • SUPPORT
+                </div>
+            </div>
+
+        </a>
+
+        <form class="d-flex align-items-center">
+
+    <button type="button" class="btn btn-signup mx-2"  data-bs-toggle="modal" data-bs-target="#signupModal">
+        Sign Up
+    </button>
+        
+        <button type="button" class="btn btn-login" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Login
+        </button>
+
+        </form>
+
+    </div>
+</nav>
+    <div id="mainCarousel" class="carousel slide carousel-fade mt-2" data-bs-ride="carousel">
+    
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        </div>
+    
+        <div class="carousel-inner">
+    
+            <div class="carousel-item active">
+    
+                <img src="picss/Med 1.png" class="d-block w-100 carousel-img">
+    
+                
+    
+            </div>
+    
+            <div class="carousel-item">
+    
+                <img src="picss/sahayra slide 2.png" class="d-block w-100 carousel-img">
+    
+                
+            </div>
+    
+            <div class="carousel-item">
+    
+                <img src="picss/sahayra slide 3.png" class="d-block w-100 carousel-img">
+    
+                
+    
+            </div>
+    
+        </div>
+    
+        <button class="carousel-control-prev" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    
+            <span class="carousel-control-prev-icon"></span>
+    
+        </button>
+    
+        <button class="carousel-control-next" data-bs-target="#mainCarousel" data-bs-slide="next">
+    
+            <span class="carousel-control-next-icon"></span>
+    
+        </button>
+    
+    </div>
+<div class="container pt-4 pb-2">
+        <div class="row">
+            <div class="col-md-12 text-center">
+    
+                <h2 class="section-title">
+                    <i class="fa-solid fa-hand-holding-heart me-2"></i>
+                    Our Services
+                </h2>
+    
+                <p class="section-subtitle">
+                    Connecting donors, NGOs and needy people through one trusted platform.
+                </p>
+    
+            </div>
+        </div>
+    
+    </div>
+    <div class="container mb-5">
+    
+        <div class="row g-4">
+    
+            <!-- Card 1 -->
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-4">
+    
+                    <div class="service-icon">
+                        <i class="fa-solid fa-pills"></i>
+                    </div>
+    
+                    <h4>Medicine Donation</h4>
+    
+                    <p>
+                        Donate unused medicines to help patients receive timely treatment and improve lives.
+                    </p>
+    
+                </div>
+            </div>
+    
+            <!-- Card 2 -->
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-4">
+    
+                    <div class="service-icon">
+                        <i class="fa-solid fa-wheelchair"></i>
+                    </div>
+    
+                    <h4>Medical Equipment</h4>
+    
+                    <p>
+                        Share wheelchairs, oxygen cylinders, walkers and other essential medical equipment.
+                    </p>
+    
+                </div>
+            </div>
+    
+            <!-- Card 3 -->
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-4">
+    
+                    <div class="service-icon">
+                        <i class="fa-solid fa-users-rays"></i>
+                    </div>
+    
+                    <h4>Helping Hands</h4>
+    
+                    <p>
+                        Connect generous donors, NGOs and needy families through one trusted platform.
+                    </p>
+    
+                </div>
+            </div>
+    
+            <!-- Card 4 -->
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-4">
+    
+                    <div class="service-icon">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+    
+                    <h4>Safe & Trusted</h4>
+    
+                    <p>
+                        Secure platform with verified users to ensure genuine donations and support.
+                    </p>
+    
+                </div>
+            </div>
+    
+        </div>
+    
+    </div>
+   
+    
+        <div class="container">
+    
+            <div class="text-center mb-3">
+                <h2 class="know-heading">
+                    <i class="fa-solid fa-users me-2"></i>
+                    Know Us
+                </h2>
+                <p class="text-muted">
+                    The people behind Sahayra
+                </p>
+            </div>
+    
+            <div class="row g-5">
+    
+                <!-- Guide -->
+    
+                <div class="col-lg-6">
+    
+                    <div class="know-card">
+    
+                        <img src="picss/sir ki phot 2.png" class="know-img">
+    
+                        <h3>Under the Guidance of</h3>
+    
+                        <h4>Mr. Rajesh K. Bansal</h4>
+    
+                        <h6>Mentor</h6>
+    
+                        
+                        <p> <b>Institute:</b>
+                            <i class="fa-solid fa-building-columns me-2"></i>
+                            Bangalore Computer Education
+                        </p>
+    
+                        <p>
+                            We sincerely express our gratitude to
+                            <b>Mr. Rajesh K. Bansal</b> for his constant
+                            guidance, encouragement, and valuable support
+                            throughout the development of this project.
+                            His mentorship played a significant role in
+                            shaping this platform successfully.
+                        </p>
+    
+                    </div>
+    
+                </div>
+    
+                <!-- Developer -->
+    
+                <div class="col-lg-6">
+    
+                    <div class="know-card">
+    
+                        <img src=" " class="know-img">
+    
+                        <h3>Meet the Developer</h3>
+    
+                        <h4>Kavita</h4>
+    
+                        <h6>B.Tech CSE Student</h6>
+    
+                        <p><b>Institute:</b> <i class="fa-solid fa-building-columns me-2"></i>Yadwindera College of Engg.,Guru Kashi Campus(Punjabi University Patiala)</p>
+    
+                        <p>I designed and developed this platform to connect
+                        donors, NGOs, and needy people, making the donation of medicines
+                        and medical equipment simple, accessible, and meaningful.
+                        </p>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+        <div class="container-fluid reach-section">
+        
+            <div class="container">
+        
+                <div class="text-center mb-3">
+        
+                    <h2 class="reach-heading">
+                        <i class="fa-solid fa-location-dot me-2"></i>
+                        Reach Us
+                    </h2>
+        
+                    <p class="text-muted">
+                        Get in touch with us anytime.
+                    </p>
+        
+                </div>
+        
+                <div class="row g-4">
+        
+                    <!-- Contact Details -->
+        
+                    <div class="col-lg-5">
+        
+                        <div class="reach-card">
+        
+                            <h4>
+                                <i class="fa-solid fa-address-card me-2"></i>
+                                Contact Information
+                            </h4>
+        
+                            <hr>
+        
+                            <p>
+                                <i class="fa-solid fa-envelope me-3"></i>
+                                sahayrahelp@gmail.com
+                            </p>
+        
+                            <p>
+                                <i class="fa-solid fa-phone me-3"></i>
+                                +91 XXXXX XXXXX
+                            </p>
+        
+                            <p>
+                                <i class="fa-solid fa-location-dot me-3"></i>
+                                Bangalore Computer Education
+                            </p>
+        
+                            <p>
+                                <i class="fa-solid fa-clock me-3"></i>
+                                Mon - Sat : 9:00 AM - 6:00 PM
+                            </p>
+        
+                        </div>
+        
+                    </div>
+        
+                    <!-- Google Map -->
+        
+                    <div class="col-lg-7">
+        
+                        <div class="reach-card p-2">
+        
+                            <iframe src="https://www.google.com/maps?q=Bangalore%20Computer%20Education&output=embed"
+                                width="100%" height="350" style="border:0;border-radius:18px;" loading="lazy">
+                            </iframe>
+        
+                        </div>
+        
+                    </div>
+        
+                </div>
+        
+            </div>
+        
+        </div>
+        <div class="footer">
+        
+            <div class="container text-center">
+        
+                <h4 class="footer-brand">Sahayra</h4>
+        
+                <p class="footer-tagline">
+                    CARE • SHARE • SUPPORT
+                </p>
+        
+                <hr>
+        
+                <div class="social-icons">
+        
+                    <a href="#" title="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+        
+                    <a href="#" title="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+        
+                    <a href="#" title="Twitter">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+        
+                    <a href="#" title="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+        
+                    <a href="#" title="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+        
+                </div>
+        
+                <p class="copyright">
+                    © 2026 <strong>Sahayra</strong>. All Rights Reserved.
+                    <br>
+                    Designed & Developed by <strong>Kavita</strong>
+                </p>
+        
+            </div>
+        
+        </div>
+    
+    
+    
+
+
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-user-plus me-2"></i>Create Account</h5>
+    
+        <button type="button" class="btn-close" data-bs-dismiss="modal">
+        </button>
+    </div>
+      <div class="modal-body">
+         
+
+    <!-- <center>
+        <img src="picss/trimmed logo.png" width="55">
+    </center> -->
+    <div class="text-center mb-4">
+    
+    <center>
+    
+        <div class="modal-logo-box">
+            <img src="picss/Logo hands.png" class="modal-logo">
+        </div>
+    
+    </center>
+    
+    </div>
+
+    <br>
+
+    <label>
+        <i class="fa-solid fa-envelope me-2"></i>Email ID
+    </label>
+    <input type="email" 
+           class="form-control"
+           id="txtEmail"
+           name="txtEmail"  placeholder="Enter your email" required>
+
+    <br>
+
+    <label>
+    
+        <i class="fa-solid fa-lock me-2"></i>Password
+    </label>
+    
+    <input type="password"
+           class="form-control"
+           id="txtPwd"
+           name="txtPwd" placeholder="Enter your password " required>
+
+    <br>
+
+<label>
+    <i class="fa-solid fa-users me-2"></i>User Type
+</label>
+    <select class="form-select"
+            id="utype"
+            name="utype"   required>
+            <option value="" selected disabled>
+                Choose your role
+            </option>
+       
+        <!-- <option value="">Select</option> -->
+        <option>Donar</option>
+        <option>Needy</option>
+        <option>NGO</option>
+        
+
+    </select>
+
+</div>
+      
+    <div class="modal-footer">
+    
+        <button type="button" class="btn btn-login" id="btnSignup">
+<i class="fa-solid fa-user-plus me-2"></i>
+            Create Account
+        </button>
+    
+    </div>
+      
+
+      </div>
+    </div>
+  </div>
+</div>
+ <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+<div class="modal-header">
+    <h5 class="modal-title">
+        <i class="fa-solid fa-right-to-bracket me-2"></i>
+        Welcome Back
+    </h5>
+
+    <button type="button" class="btn-close" data-bs-dismiss="modal">
+    </button>
+</div>
+      <div class="modal-body">
+
+
+        <center>
+        
+            <div class="modal-logo-box">
+                <img src="picss/Logo hands.png" class="modal-logo">
+            </div>
+        
+        </center>
+    <br>
+
+    <label>
+        <i class="fa-solid fa-envelope me-2"></i>
+        Email ID
+    </label>
+    
+    <input type="email" class="form-control" id="txtEmail2" placeholder="Enter your email">
+    
+    
+    <br>
+    
+    <label>
+        <i class="fa-solid fa-lock me-2"></i>
+        Password
+    </label>
+    
+    <input type="password" class="form-control" id="txtPwd2" placeholder="Enter your password">
+
+    
+
+</div>
+      
+    <div class="modal-footer">
+    
+    <button class="btn btn-login" id="btnLogin">
+        <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+        Login
+    </button>
+    
+    </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+
+    
+
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function(){
+        $("#btnSignup").click(function(){
+             let obj={
+        type:"get",
+        url:"/signup-process",
+        data:{
+            txtEmail:$("#txtEmail").val(),
+            txtPwd:$("#txtPwd").val(),
+            utype:$("#utype").val()
+        }
+    };
+
+    $.ajax(obj)
+    .then(function(response)
+    {
+        alert(response);
+    })
+    .fail(function(err)
+    {
+        alert(err.statusText);
+    });
+
+
+})
+
+    })
+    $("#btnLogin").click(function()
+{
+    let obj={
+    type:"get",
+    url:"/login-process",
+    data:{
+        txtEmail2:$("#txtEmail2").val(),
+        txtPwd2:$("#txtPwd2").val()
+    }
+};
+$.ajax(obj)
+.then(function(response)
+{
+    alert(response);
+    if(response=="Donar"){
+        location.href="/dash_donor.html";
+        // localstorage is a global obj jise sari tabs access kr skti hein (all tabs withi a browser)
+        // like a global variables for all functions
+        localStorage.setItem("activeuser", $("#txtEmail2").val());
+        // isse pehle se hi rhegi email 
+    }
+      else if (response == "Needy") {
+        location.href = "/needy_dash.html";
+    localStorage.setItem("activeuser" ,$("#txtEmail2").val());
+}
+          else if (response == "NGO") {
+        location.href = "/ngo_dash.html";
+        localStorage.setItem("activeuser",$("#txtEmail2").val());
+    }
+})
+.fail(function(err)
+{
+    alert(err.statusText);
+}); 
+
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

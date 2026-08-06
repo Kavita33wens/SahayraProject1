@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+           body{
+    background:#F8F3EE;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.navbar{
+    background:#FCF8F4 !important;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    padding:12px 25px;
+}
+
+ .logout-btn{
+    background:#7C5C43 !important;
+    border:2px solid #7C5C43 !important;
+    color:#fff !important;
+    border-radius:30px;
+    font-weight:600;
+    width:130px;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#FCF8F4 !important;
+    color:#7C5C43 !important;
+    border:2px solid #7C5C43 !important;
+}
+.card{
+    border:none;
+    border-radius:22px;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(124,92,67,.12);
+    transition:.35s;
+    overflow:hidden;
+    height:320px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 35px rgba(124,92,67,.18);
+}
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+
+
+
+
+        .card-icon{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#FCF8F4;
+    border:3px solid #D8C2AF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.card-icon i{
+    font-size:50px;
+    color:#7C5C43;
+}
+
+
+
+        .card-title {
+            font-weight: bold;
+
+
+        }
+
+        /* .btn {
+            border-radius: 30px;
+            width: 80%;
+            font-weight: bold;
+        } */
+        
+.theme-btn{
+    background:#7C5C43 !important;
+    color:#fff !important;
+    border:2px solid #7C5C43 !important;
+    border-radius:30px;
+    font-weight:600;
+    padding:12px;
+    width:85%;
+    transition:.3s;
+}
+
+.theme-btn:hover{
+    background:#A77B5A !important;
+    border-color:#A77B5A !important;
+    color:#fff !important;
+}
+
+        
+ 
+
+       
+ 
+
+
+
+    </style>
+    <script>
+        function dologout() {
+
+            localStorage.removeItem("activeuser");
+            location.href = "index.html"
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script>
+        let myModule = angular.module("modulekuch", []);
+        let myController = myModule.controller("controllerkuch", function ($scope, $http) {
+
+            
+            $scope.doShowMed = function () {
+                 let email = document.getElementById("exampleInputEmail").value;
+                let url = "/do-show-med?emailKuch=" + email;
+                $http.get(url).then(function (resp) {
+                    // alert(JSON.stringify(resp.data))
+                    $scope.jsonArray = resp.data;
+                }, function (err) {
+
+                    alert(err);
+                });
+            }
+            $scope.doDeleteMed = function (emailidKuch) {
+                //let url="/do-delete?emailKeyKuch="+emailidKuch+"&pwdKuch="+pwdValue;
+
+                alert(emailidKuch);
+                let url = "/do-delete-med?rid=" + rid;
+               
+                $http.get(url).then(function (resp) {
+                    //alert(JSON.stringify(resp.data))
+                    $scope.doShowAll();
+
+                }, function (err) {
+                    alert(err);
+                });
+            }
+            //--------------------equipment maanager0-------------------
+           
+
+            $scope.doShowEquip = function () {
+                // alert("Button Clicked");
+
+                let email = document.getElementById("txtEmailEquip").value;
+                // alert(email);
+
+                let url = "/do-show-equip?emailKuch=" + email;
+
+                $http.get(url).then(function (resp) {
+                    // alert(JSON.stringify(resp.data)); 
+
+                    $scope.jsonEquip = resp.data;
+
+                }, function (err) {
+
+                    alert(err.data);
+
+                });
+
+            }
+            $scope.doDeleteEquip = function (rid) {
+
+                if (confirm("Delete Equipment ?")) {
+
+                    let url = "/do-delete-equip?rid=" + rid;
+
+                    $http.get(url).then(function (resp) {
+
+                        alert(resp.data);
+
+                        $scope.doShowEquip();
+
+                    });
+
+                }
+
+            }
+        
+         $scope.doUpdatePwd = function () {
+            alert("Button Clicked");
+
+                let url = "/update-password?email=" + $scope.email +
+                    "&oldpwd=" + $scope.oldpwd +
+                    "&newpwd=" + $scope.newpwd;
+
+                $http.get(url).then(function (resp) {
+
+                    alert(resp.data);
+
+                }, function (err) {
+
+                    alert(err.data);
+
+                });
+
+            }
+
+        });
+
+
+    </script>
+    <script>
+        function dologout(){
+            // activeuser is a hashmap andr lga huya h 
+            localStorage.removeItem("activeuser");
+            location.href="index.html"
+
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+</head>
+
+<body ng-app="modulekuch" ng-controller="controllerkuch"> 
+
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+    
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="picss/Logo hands.png" width="55" class="me-2">
+    
+                <div>
+                    <h3 class="m-0" style="font-family:Georgia;color:#996E4F;">Sahayra</h3>
+                    <p style="letter-spacing:3px;color:#644c3a; font-size: 12px;">
+                        CARE • SHARE • SUPPORT
+                    </p>
+                </div>
+            </a>
+    
+            <button class="btn logout-btn" onclick="dologout();">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+    
+        </div>
+    </nav>
+    <div class="container text-center mt-5 mb-4">
+    
+        <h2 style="font-family:Georgia;
+                       color:#7C5C43;
+                       font-weight:bold;">
+            Donor Dashboard
+        </h2>
+    
+       
+        <p style="color:#8A6A55;">
+            Manage your profile and help those in need by donating medicines and medical equipment.
+        </p>
+     
+    </div>
+    <div class="row g-4 mt-4 px-4">
+    <!-- <div class="row mt-3"> -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="card-icon purple">
+                        <!-- <div class="card-icon"> -->
+
+                        <i class="fa-solid fa-user fa-3x"></i>
+
+                        <!-- </div> -->
+                    </div>
+
+                <h4 class="fw-bold mt-3" style="color:#7C5C43;">
+                    Profile
+                </h4>
+
+                    <p class="text-muted">
+                        View and update your profile details.
+                    </p>
+
+                    <a href="/donar-profile.html" class="btn theme-btn">
+                        <i class="bi bi-person-fill"></i> Open Profile
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 ">
+            <div class="card">
+                <div class="card-body">
+                <div class="card-icon">
+                <i class="fa-solid fa-pills fa-3x"></i>
+                </div>
+
+            <h4 class="fw-bold mt-3" style="color:#7C5C43;">
+                Avail Medicines
+            </h4>
+
+                <p class="text-muted">
+                    Search donated medicines nearby.
+                </p>
+
+                <a href="/availmed.html" class="btn theme-btn">
+                    <i class="bi bi-search-heart"></i> View Medicines
+                </a>
+            </div>
+        </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+
+                
+                <div class="card-icon">
+                <i class="fa-solid fa-wheelchair fa-3x"></i>
+                </div>
+
+                <!-- <h4 class="fw-bold mt-3">Avail Equipment</h4> -->
+                <h4 class="fw-bold mt-3" style="color:#7C5C43;">
+                    Avail Equipment
+                </h4>
+
+                <p class="text-muted">
+                    Find donated medical equipment.
+                </p>
+
+                <a href="/availequip.html" class="btn theme-btn">
+                    <i class="bi bi-hospital-fill"></i> View Equipment
+                </a>
+            </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                <div class="card-icon">
+                <i class="fa-solid fa-capsules fa-3x"></i>
+                </div>
+
+                <h4 class="fw-bold mt-3" style="color:#7C5C43;">
+                    Medicine Manager
+                </h4>
+
+                <p class="text-muted">
+                    Add, edit and manage medicines.
+                </p>
+
+                <a href="#" class="btn theme-btn" data-bs-toggle="modal" data-bs-target="#MedManagerModal">
+                    <i class="bi bi-pencil-square"></i> Manage
+                </a>
+
+                <!-- // <a href="#" class="btn btn-primary"  data-bs-toggle="modal" -->
+                <!-- data-bs-target="#MedManagerModal">>Medicine Manager</a> -->
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- 2 cards wali -->
+    <!-- <div class="row mt-3 gx-2 gy-5 justify-content-center"> -->
+    <div class="row mt-4 justify-content-center">
+        <!-- offset-md-3 aftr col-md-3 is   used for space between the cards  -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                <div class="card-icon">
+                <i class="fa-solid fa-toolbox fa-3x"></i>
+                </div>
+
+                <!-- <h4 class="fw-bold mt-3">Equipment Manager</h4> -->
+                <h4 class="fw-bold mt-3" style="color:#7C5C43;">
+                 Equipment Manager
+                </h4>
+               
+
+                <p class="text-muted">
+                    Manage all donated equipments.
+                </p>
+
+                <a href="#" class="btn theme-btn" data-bs-toggle="modal" data-bs-target="#EquipManagerModal">
+                
+                <i class="fa-solid fa-toolbox"></i> Manage Equipments
+                
+                </a>
+            </div>
+        </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                <div class="card-icon">
+                    <i class="fa-solid fa-gear fa-3x"></i>
+                </div>
+
+            <h4 class="fw-bold mt-3" style="color:#7C5C43;">
+                Settings
+            </h4>
+
+                <p class="text-muted">
+                    Change password and account settings.
+                </p>
+
+                <a href="#" class="btn theme-btn" data-bs-toggle="modal" data-bs-target="#SettingsModal">
+                    <i class="bi bi-sliders2"></i> Settings
+                </a>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="MedManagerModal" tabindex="-1" aria-labelledby="MedModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background:#7C5C43;">
+                <h5 class="modal-title">
+                    <i class="fa-solid fa-capsules me-2"></i>
+                    Medicine Manager
+                </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+    
+                <div class="modal-body">
+    
+                    <div class="container-fluid">
+                        <div class="row align-items-end mb-3">
+    
+                            <div class="col-md-5">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="exampleInputEmail">
+                            </div>
+    
+                            <div class="col-md-2">
+                                <input type="button" class="btn btn-outline-danger w-100" id="btnFetch" value="Get Data" ng-click="doShowMed();">
+                            </div>
+    
+                        </div>
+    
+    
+    
+                    <table class="table table-hover table-bordered">
+    
+                            <tr>
+                                <th>Sr.No</th>
+                                <th>Medicine</th>
+                                <th>Type</th>
+                                <th>Expiry date</th>
+    
+                                <th>Quantity</th>
+                                
+                                <th>Delete</th>
+                            </tr>
+    
+                            <tr ng-repeat="obj in jsonArray" style="background:#7C5C43;color:white;"></tr>
+    
+                                <td>{{$index+1}}</td>
+    
+                                <td>{{obj.medname}}</td>
+    
+                                <td>{{obj.packing}}</td>
+    
+                                <td>{{obj.expdate.split('T')[0]}}</td>
+                                <td>{{obj.quantity}}</td>
+    
+    
+                                
+                                    <td>
+                                        <button class="btn btn-outline-danger btn-sm" ng-click="doDeleteMed(obj.rid)">
+                                            <i class="bi bi-trash3-fill"></i>
+                                        </button>
+                                    </td>
+                            
+                            </tr>
+    
+    
+                        </table>
+    
+    
+                    </div>
+    
+    
+                </div>
+    
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="SettingsModal" tabindex="-1">
+        <div class="modal-dialog">
+    
+            <div class="modal-content">
+    
+            <div class="modal-header text-white" style="background:#7C5C43;">
+                    <h5 class="modal-title">
+                        <i class="bi bi-key-fill"></i>
+                        Update Password
+                    </h5>
+    
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+    
+                <div class="modal-body">
+    
+                    <div class="mb-3">
+                        <label>Email ID</label>
+    
+                        <input type="email" class="form-control" ng-model="email">
+                    </div>
+    
+                    <div class="mb-3">
+                        <label>Old Password</label>
+    
+                        <input type="password" class="form-control" ng-model="oldpwd">
+                    </div>
+    
+                    <div class="mb-3">
+                        <label>New Password</label>
+    
+                        <input type="password" class="form-control" ng-model="newpwd">
+                    </div>
+    
+                    <button class="btn btn-success w-100" ng-click="doUpdatePwd()">
+    
+                        <i class="bi bi-key-fill"></i>
+    
+                        Update Password
+    
+                    </button>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="EquipManagerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+    
+            <div class="modal-content">
+    <div class="modal-header text-white" style="background:#7C5C43;">
+                
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-toolbox me-2"></i>
+                        Equipment Manager
+                    </h5>
+    
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+    
+                <div class="modal-body">
+    
+                    <div class="container-fluid">
+    
+                        <div class="row align-items-end mb-3">
+    
+                            <div class="col-md-5">
+    
+                                <label class="form-label">
+                                    Email
+                                </label>
+    
+                                <input type="email" class="form-control" id="txtEmailEquip">
+    
+                            </div>
+    
+                            <div class="col-md-2">
+    
+                                <input type="button" class="btn btn-outline-info w-100" value="Get Data"
+                                    ng-click="doShowEquip();">
+    
+                            </div>
+    
+                        </div>
+    
+                        <table class="table table-hover table-bordered">
+    
+                            <tr>
+    
+                                <th>Sr.No</th>
+                                <th>Equipment</th>
+                                <th>Condition</th>
+                                <th>Type</th>
+                                
+                                <th>Delete</th>
+    
+                            </tr>
+    
+                            <tr ng-repeat="obj in jsonEquip"  style="background:#7C5C43;color:white;">
+    
+                                <td>{{$index+1}}</td>
+    
+                                <td>{{obj.equipment}}</td>
+    
+                                <td>{{obj.conditionn}}</td>
+    
+                                <td>{{obj.typee}}</td>
+    
+                                
+    
+                                <td>
+    
+                                    <button class="btn btn-outline-danger btn-sm" ng-click="doDeleteEquip(obj.rid)">
+    
+                                        <i class="bi bi-trash3-fill"></i>
+    
+                                    </button>
+    
+                                </td>
+    
+                            </tr>
+    
+                        </table>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </div>
+    
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    </body>
+    
+    </html>

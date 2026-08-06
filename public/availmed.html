@@ -1,0 +1,157 @@
+<html>
+
+<head>
+    
+    <title>Bootstrap demo</title>
+    <script>//ye script twala code preview1 shiow krne ke liye tha 
+       
+        function doShowPrev(fileCtrl,prev){
+
+            const file=fileCtrl.files[0];
+
+             if (file) {
+
+                   prev.src = URL.createObjectURL(file);
+            }
+        }
+    </script>
+     <!-- <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script> -->
+    <!-- <script>
+        $(document).ready(function(){
+            $("#btnAvail").click(function(){
+                let obj={
+                    type:"get",
+                    url:"/availmed-process",
+                    data:{
+                        txtEmail:$("#txtEmail").val(),
+                        txtMedName:$("#txtMedName").val(),
+                        txtExpDate:$("#txtExpDate").val(),
+                        txtCompany:$("#txtCompany").val(),
+                        txtPack:$("#txtPack").val(),
+                        txtQty:$("#txtQty").val(),
+                        txtOtherInfo:$("#txtOtherInfo").val()
+                    }
+                };
+                $.ajax(obj)
+                .then(function(response){
+                    alert(response);
+                })
+                .fail(function(err){
+                    alert(err.statusText);
+                });
+            });
+        }) -->
+    <!-- </script> -->
+
+
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    
+    
+    
+    <div class="container border mt-3">
+        <div class="row">
+            <div class="col-md-12 bg-warning text-black p-2">
+           <center><b> Avail Medicine</b></center>
+            </div>
+        </div>
+          <form action="/availmed-process" enctype="multipart/form-data" method="post"class="row mt-3">
+                <!-- LEFT SIDE -->
+                <div class="col-md-4">
+                   <label class="form-lael">Upload Medicine Image</label>
+
+            <input type="file"
+                    name="Medpic"
+                   class="form-control"
+                   accept="image/*"
+                   onchange="doShowPrev(this,'prev')">
+
+            <div class="d-flex justify-content-center my-3">
+                <img id="prev"  name="prev" width="200" height="200" class="border">
+            </div>
+
+        </div>
+                
+
+           
+            <div class="col-md-8">
+                 
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="txtEmail" id="txtEmail">
+                    </div>
+                </div>
+
+                                   
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label>Medicine name</label>
+                        <input type="text" class="form-control" id="txtMedName" name="txtMedName">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Expiry Date</label>
+                        <input type="date" class="form-control" id="txtExpDate" name="txtExpDate">
+                    </div>
+                     <div class="col-md-3">
+                        <label>Company</label>
+                        <input type="text" class="form-control"id="txtCompany" name="txtCompany">
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <label for="txtpack" class="form-label">Packaging</label>
+                        
+                     <select id="txtpack" name="txtpack"  class="form-control">
+                <option value="none">Select</option>
+                <option value="Syrup">Syrup</option>
+                <option value="Drops">Drops</option>
+                <option value="Pills">Pills</option>
+                <option value="Capsules">Capsules</option>
+                <option value="Creams">Creams</option>
+                <option value="Gels">Gels</option>
+                <option value="Cream">Cream</option>
+            </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Quantity</label>
+                        <input type="number" class="form-control" value="0" id="txtQty" name="txtQty">
+                    </div>
+                    <div class="col-md-4">
+                        <label>Other Information</label>
+                        <input type="text" class="form-control" id="txtOtherinfo" name="txtOtherinfo">
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary" id="btnAvail">Avail</button>
+                    </div>
+                 </div>
+                
+                </div>
+            </form>
+
+    </div>
+
+                   
+            
+
+       
+       
+       
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

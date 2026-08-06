@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script>
+    let myModule= angular.module("modulekuch",[]);
+    let myController=myModule.controller("controllerkuch",function($scope,$http){
+
+        $scope.doShowAll=function(){
+            let url="/fetch-all-donors";
+            $http.get(url).then(function(resp){
+               // alert(JSON.stringify(resp.data))
+                $scope.jsonArray=resp.data;
+            },function(err){
+
+            alert(err);
+         } );
+        }
+    });
+        
+
+  </script>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    
+  <body ng-app="modulekuch" ng-controller="controllerkuch">
+
+
+    <!-- <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">Donors Control Panel</span>
+  </div>
+</nav> -->
+<nav class="navbar navbar-expand-lg px-4" style="background:#558194;">
+    <form class="container-fluid justify-content-end">
+        <span class="navbar-brand mb-0 h1">Donors Control Panel</span>
+        <div class="ms-auto">
+
+            <button class="btn btn-danger logout-btn">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+
+        </div>
+    </form>
+</nav>
+
+    <center>
+        <!-- <input type="button" ng-click="doShowAll();" value="Ftech all Records "> -->
+         <!-- <div class="w-75"> -->
+        <table class="table table-dark table-striped-columns">
+             <tr>
+    <td colspan="8" class="text-center">
+        <button class="btn btn-outline-info"
+                ng-click="doShowAll()">
+            View Donors
+        </button>
+    </td>
+</tr>
+                <th>Sr.No.</th><th>Emailid</th><th>Donor Name</th><th>Contact no.</th><th>Address</th><th>City</th><th>Aadhar card</th><th>Profile pic</th>
+            </tr>
+            <tr ng-repeat="obj in jsonArray">
+                <td>{{$index}}</td>
+                <td>{{obj.emailid}}</td>
+                <td>{{obj.dname}}</td>
+                <td>{{obj.mobile}}</td>
+                <td>{{obj.address}}</td>
+                <td>{{obj.city}}</td>
+                <td>
+                    <center>
+                        <img src={{obj.acardpath}} width="50" height="50"  alt="">
+                    </center>
+                </td>
+                <td>
+                    <center>
+                        <img src={{obj.picpath}} width="50" height="50"  alt="">
+                    </center>
+                </td>
+            </tr>
+        </table>
+        
+        <!-- </div>         -->
+    </center>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> 
+  </body>
+  </html>
